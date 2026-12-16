@@ -29,7 +29,7 @@ Renode 1.17 or newer (Antmicro), Arm GNU Toolchain (`arm-none-eabi-gcc` and `arm
 3. Clone the project:
    ```powershell
    git clone https://github.com/Saumy-m/DigitalTemperatureController.git
-   cd stm32-freertos-sensor-node
+   cd DigitalTemperatureController-main
    ```
 4. Build the firmware (the first run downloads FreeRTOS):
    ```powershell
