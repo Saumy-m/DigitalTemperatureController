@@ -1,0 +1,27 @@
+// STM32F4 Discovery + BMP180 (I2C1) + MAX31855 heater-plate model (SPI2).
+
+using "platforms/boards/stm32f4_discovery-kit.repl"
+
+// The firmware runs from the 16 MHz HSI; the stock platform assumes 72 MHz.
+nvic:
+    systickFrequency: 16000000
+
+bmp180: Sensors.BMP180 @ i2c1 0x77
+
+// Custom model from renode/models/MAX31855_HeaterPlant.cs
+thermocouple: Sensors.MAX31855_HeaterPlant @ spi2
+
+// PB12 = MAX31855 chip select
+gpioPortB:
+    12 -> thermocouple@0
+
+// PD12 heater (UserLED, defined by the board file), PD13-15 status LEDs
+LedOrange: Miscellaneous.LED @ gpioPortD 13
+LedRed: Miscellaneous.LED @ gpioPortD 14
+LedBlue: Miscellaneous.LED @ gpioPortD 15
+
+gpioPortD:
+    12 -> UserLED@0 | thermocouple@1
+    13 -> LedOrange@0
+    14 -> LedRed@0
+    15 -> LedBlue@0
