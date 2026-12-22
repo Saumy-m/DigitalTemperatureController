@@ -19,7 +19,7 @@ sysbus.i2c1.bmp180 Temperature 22.0
 sysbus.i2c1.bmp180 UncompensatedPressure 78954
 sysbus.spi2.thermocouple AmbientTemperature 22.0
 sysbus.spi2.thermocouple Temperature 22.0
-
+logLevel 3 sysbus.i2c1
 showAnalyzer sysbus.usart2
 
 # GDB: arm-none-eabi-gdb build/debug/sensor_node.elf, then "target remote :3333"
